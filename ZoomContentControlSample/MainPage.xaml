@@ -1,0 +1,19 @@
+<Page x:Class="ZoomContentControlSample.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:ZoomContentControlSample"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+  <Grid utu:SafeArea.Insets="VisibleBounds">
+    <Pivot>
+      <PivotItem Header="Image">
+        <local:ImageZoomView />
+      </PivotItem>
+      <PivotItem Header="XAML content">
+        <local:XamlContentZoomView />
+      </PivotItem>
+    </Pivot>
+  </Grid>
+
+</Page>

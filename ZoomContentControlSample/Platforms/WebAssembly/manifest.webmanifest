@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "ZoomContentControlSample",
+  "display": "standalone",
+  "name": "ZoomContentControlSample",
+  "short_name": "ZoomContentControlSample",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}

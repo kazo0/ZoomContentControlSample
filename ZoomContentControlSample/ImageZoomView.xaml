@@ -1,0 +1,127 @@
+<UserControl x:Class="ZoomContentControlSample.ImageZoomView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:utu="using:Uno.Toolkit.UI">
+
+  <Grid ColumnSpacing="12"
+        Padding="12">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+
+    <!--
+      The whole demo. Everything else on this page is just chrome that pokes at it.
+
+      AutoFitToCanvas    -> calls FitToCanvas() whenever the content or the viewport resizes,
+                            so a 2048x1817 image opens fully visible instead of cropped.
+      AutoCenterContent  -> keeps the content centered in the viewport (default: true).
+      Stretch="None"     -> let the Image report its natural pixel size as the content size.
+                            If you let the Image stretch, it fits the viewport on its own and
+                            there is nothing left for the ZoomContentControl to zoom into.
+    -->
+    <Border Grid.Column="0"
+            BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
+      <utu:ZoomContentControl x:Name="Zoomer"
+                              ZoomLevel="1"
+                              MinZoomLevel="0.05"
+                              MaxZoomLevel="8"
+                              AutoFitToCanvas="True"
+                              AutoCenterContent="True"
+                              IsZoomAllowed="True"
+                              IsPanAllowed="True"
+                              ZoomLevelChanged="OnZoomLevelChanged">
+        <Image Source="ms-appx:///Assets/profile.png"
+               Stretch="None" />
+      </utu:ZoomContentControl>
+    </Border>
+
+    <ScrollViewer Grid.Column="1"
+                  Width="260"
+                  HorizontalScrollMode="Disabled">
+      <StackPanel Spacing="12">
+
+        <TextBlock Text="Image"
+                   Style="{StaticResource SubtitleTextBlockStyle}" />
+        <TextBlock TextWrapping="Wrap"
+                   Opacity="0.8"
+                   Style="{StaticResource CaptionTextBlockStyle}"
+                   Text="Ctrl + wheel zooms at the cursor, wheel scrolls, Shift + wheel scrolls sideways, middle-click drags." />
+
+        <TextBlock x:Name="ZoomText"
+                   Style="{StaticResource TitleTextBlockStyle}" />
+
+        <!--
+          ZoomLevel is a plain double dependency property, so a two-way bound Slider is all
+          it takes to scrub the zoom. Nothing here knows about gestures or transforms.
+        -->
+        <Slider Header="Zoom level"
+                Minimum="0.05"
+                Maximum="8"
+                StepFrequency="0.01"
+                Value="{Binding ZoomLevel, ElementName=Zoomer, Mode=TwoWay}" />
+
+        <StackPanel Orientation="Horizontal"
+                    Spacing="8">
+          <Button Content="-"
+                  Width="44"
+                  Click="OnZoomOutClick" />
+          <Button Content="+"
+                  Width="44"
+                  Click="OnZoomInClick" />
+        </StackPanel>
+
+        <Button Content="Fit to canvas"
+                HorizontalAlignment="Stretch"
+                Click="OnFitClick" />
+        <Button Content="Center content"
+                HorizontalAlignment="Stretch"
+                Click="OnCenterClick" />
+        <Button Content="Reset viewport"
+                HorizontalAlignment="Stretch"
+                Click="OnResetClick" />
+
+        <utu:Divider />
+
+        <ToggleSwitch Header="Zoom allowed"
+                      OnContent=""
+                      OffContent=""
+                      IsOn="{Binding IsZoomAllowed, ElementName=Zoomer, Mode=TwoWay}" />
+        <ToggleSwitch Header="Pan allowed"
+                      OnContent=""
+                      OffContent=""
+                      IsOn="{Binding IsPanAllowed, ElementName=Zoomer, Mode=TwoWay}" />
+        <ToggleSwitch Header="Auto fit to canvas"
+                      OnContent=""
+                      OffContent=""
+                      IsOn="{Binding AutoFitToCanvas, ElementName=Zoomer, Mode=TwoWay}" />
+        <ToggleSwitch Header="Auto center content"
+                      OnContent=""
+                      OffContent=""
+                      IsOn="{Binding AutoCenterContent, ElementName=Zoomer, Mode=TwoWay}" />
+        <ToggleSwitch Header="Allow free panning"
+                      OnContent=""
+                      OffContent=""
+                      IsOn="{Binding AllowFreePanning, ElementName=Zoomer, Mode=TwoWay}" />
+
+        <utu:Divider />
+
+        <!-- ScaleWheelRatio defaults to 0.0006. Crank it up if wheel zooming feels sluggish. -->
+        <Slider Header="Scale wheel ratio"
+                Minimum="0.0001"
+                Maximum="0.005"
+                StepFrequency="0.0001"
+                Value="{Binding ScaleWheelRatio, ElementName=Zoomer, Mode=TwoWay}" />
+        <Slider Header="Pan wheel ratio"
+                Minimum="0.05"
+                Maximum="2"
+                StepFrequency="0.05"
+                Value="{Binding PanWheelRatio, ElementName=Zoomer, Mode=TwoWay}" />
+
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+
+</UserControl>
