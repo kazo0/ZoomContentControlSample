@@ -1,6 +1,7 @@
 <UserControl x:Class="ZoomContentControlSample.ImageZoomView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ZoomContentControlSample"
              xmlns:utu="using:Uno.Toolkit.UI">
 
   <Grid ColumnSpacing="12"
@@ -24,18 +25,20 @@
             BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
             BorderThickness="1"
             CornerRadius="8">
-      <utu:ZoomContentControl x:Name="Zoomer"
-                              ZoomLevel="1"
-                              MinZoomLevel="0.05"
-                              MaxZoomLevel="8"
-                              AutoFitToCanvas="True"
-                              AutoCenterContent="True"
-                              IsZoomAllowed="True"
-                              IsPanAllowed="True"
-                              ZoomLevelChanged="OnZoomLevelChanged">
-        <Image Source="ms-appx:///Assets/profile.png"
-               Stretch="None" />
-      </utu:ZoomContentControl>
+      <local:ClampHost>
+        <utu:ZoomContentControl x:Name="Zoomer"
+                                ZoomLevel="1"
+                                MinZoomLevel="0.05"
+                                MaxZoomLevel="8"
+                                AutoFitToCanvas="True"
+                                AutoCenterContent="True"
+                                IsZoomAllowed="True"
+                                IsPanAllowed="True"
+                                ZoomLevelChanged="OnZoomLevelChanged">
+          <Image Source="ms-appx:///Assets/profile.png"
+                 Stretch="None" />
+        </utu:ZoomContentControl>
+      </local:ClampHost>
     </Border>
 
     <ScrollViewer Grid.Column="1"

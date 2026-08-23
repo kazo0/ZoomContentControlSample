@@ -30,6 +30,7 @@ Other heads: `net10.0-android`, `net10.0-ios`, `net10.0-browserwasm`.
 | `MainPage.xaml` | A two-tab `Pivot` that hosts the demos. |
 | `ImageZoomView.xaml` | Demo 1 — a big bitmap you can zoom and pan. |
 | `XamlContentZoomView.xaml` | Demo 2 — an ordinary XAML tree in the same control. |
+| `ClampHost.cs` | A 20-line panel that stops `ZoomContentControl` from inflating its parent. |
 | `Assets/profile.png` | The 2048 x 1817 image used by demo 1. |
 
 Both demos put a settings panel next to the control so every property in the post is something you
