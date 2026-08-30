@@ -10,6 +10,7 @@ public sealed partial class XamlContentZoomView : UserControl
     {
         this.InitializeComponent();
         UpdateZoomText(Zoomer.ZoomLevel);
+        ZccScript.Run(Zoomer, "ZCC_SCRIPT_XAML", i => FocusSelector.SelectedIndex = i);
     }
 
     private void OnFitClick(object sender, RoutedEventArgs e) => Zoomer.FitToCanvas();

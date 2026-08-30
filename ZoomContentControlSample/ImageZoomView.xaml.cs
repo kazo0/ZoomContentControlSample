@@ -10,6 +10,7 @@ public sealed partial class ImageZoomView : UserControl
     {
         this.InitializeComponent();
         UpdateZoomText(Zoomer.ZoomLevel);
+        ZccScript.Run(Zoomer, "ZCC_SCRIPT");
     }
 
     // The control clamps for you, but guarding keeps the button's intent obvious.

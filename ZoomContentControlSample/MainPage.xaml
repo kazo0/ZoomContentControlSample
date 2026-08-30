@@ -5,15 +5,30 @@
       xmlns:utu="using:Uno.Toolkit.UI"
       Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
-  <Grid utu:SafeArea.Insets="VisibleBounds">
-    <Pivot>
-      <PivotItem Header="Image">
-        <local:ImageZoomView />
-      </PivotItem>
-      <PivotItem Header="XAML content">
-        <local:XamlContentZoomView />
-      </PivotItem>
-    </Pivot>
+  <!--
+    A SelectorBar over a single Grid cell, rather than a Pivot or a TabView.
+    Both of those host the selected item in a presenter that arranges it at its desired size,
+    which a ZoomContentControl reports as its *content's* size. A plain Grid row hands the view
+    exactly the space it has, so the zoom viewport is the viewport and nothing spills.
+  -->
+  <Grid utu:SafeArea.Insets="VisibleBounds"
+        RowDefinitions="Auto,*">
+
+    <SelectorBar SelectionChanged="OnTabChanged"
+                 Margin="12,8,12,0">
+      <SelectorBarItem x:Name="ImageTab"
+                       Text="Image"
+                       IsSelected="True" />
+      <SelectorBarItem x:Name="XamlTab"
+                       Text="XAML content" />
+    </SelectorBar>
+
+    <Grid Grid.Row="1">
+      <local:ImageZoomView x:Name="ImageView" />
+      <local:XamlContentZoomView x:Name="XamlView"
+                                 Visibility="Collapsed" />
+    </Grid>
+
   </Grid>
 
 </Page>

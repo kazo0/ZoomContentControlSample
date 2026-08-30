@@ -23,9 +23,14 @@
     -->
     <UnoFeatures>
       Lottie;
-      Toolkit;
       SkiaRenderer;
     </UnoFeatures>
   </PropertyGroup>
+
+  <!-- Local-dev: consume Uno.Toolkit.UI from source instead of the 'Toolkit' UnoFeature package.
+       Requires src/crosstargeting_override.props in the toolkit repo to pin its TFMs to desktop. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\uno.toolkit.ui\src\Uno.Toolkit.UI\Uno.Toolkit.WinUI.csproj" />
+  </ItemGroup>
 
 </Project>
