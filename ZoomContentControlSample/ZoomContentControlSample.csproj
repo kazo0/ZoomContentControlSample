@@ -24,13 +24,13 @@
     <UnoFeatures>
       Lottie;
       SkiaRenderer;
+      Toolkit;
     </UnoFeatures>
+
+    <!-- Local-dev: pinned to the toolkit repo's NugetOverrideVersion, so the bits in
+         ~/.nuget/packages/uno.toolkit.winui/9.2.0-dev.18 are the locally built ones. -->
+    <UnoToolkitVersion>9.2.0-dev.18</UnoToolkitVersion>
   </PropertyGroup>
 
-  <!-- Local-dev: consume Uno.Toolkit.UI from source instead of the 'Toolkit' UnoFeature package.
-       Requires src/crosstargeting_override.props in the toolkit repo to pin its TFMs to desktop. -->
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\uno.toolkit.ui\src\Uno.Toolkit.UI\Uno.Toolkit.WinUI.csproj" />
-  </ItemGroup>
 
 </Project>

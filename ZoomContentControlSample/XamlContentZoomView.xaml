@@ -15,19 +15,28 @@
     </Style>
   </UserControl.Resources>
 
-  <Grid ColumnSpacing="12"
+  <Grid x:Name="LayoutRoot"
+        ColumnSpacing="12"
         Padding="12">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="*" />
-      <ColumnDefinition Width="Auto" />
+      <ColumnDefinition x:Name="PanelColumn"
+                        Width="260" />
     </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition x:Name="ViewportRow"
+                     Height="*" />
+      <RowDefinition x:Name="PanelRow"
+                     Height="0" />
+    </Grid.RowDefinitions>
 
     <!--
       Same control, no image in sight. The content is an ordinary FrameworkElement tree
       with a fixed size, which is what gives the control something to zoom around.
       AutoFitToCanvas is left off here so the diagram opens at 100% and you have to pan.
     -->
-    <Border Grid.Column="0"
+    <Border Grid.Row="0"
+            Grid.Column="0"
             BorderBrush="{ThemeResource SystemControlForegroundBaseMediumLowBrush}"
             BorderThickness="1"
             CornerRadius="8">
@@ -160,8 +169,9 @@
       </utu:ZoomContentControl>
     </Border>
 
-    <ScrollViewer Grid.Column="1"
-                  Width="260"
+    <ScrollViewer x:Name="ControlsPanel"
+                  Grid.Row="0"
+                  Grid.Column="1"
                   HorizontalScrollMode="Disabled">
       <StackPanel Spacing="12">
 
@@ -226,6 +236,49 @@
 
       </StackPanel>
     </ScrollViewer>
+
+    <!--
+      Small screens can't afford a 260px sidebar next to the viewport: the zoom canvas
+      degrades into a sliver. Below 720epx the panel moves *under* the viewport instead,
+      which keeps the canvas the widest thing on the page and leaves the controls
+      scrollable in the bottom 40%.
+    -->
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup>
+
+        <VisualState x:Name="NarrowLayout">
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="0" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="PanelColumn.Width" Value="0" />
+            <Setter Target="ViewportRow.Height" Value="3*" />
+            <Setter Target="PanelRow.Height" Value="2*" />
+            <Setter Target="ControlsPanel.(Grid.Row)" Value="1" />
+            <Setter Target="ControlsPanel.(Grid.Column)" Value="0" />
+            <Setter Target="LayoutRoot.ColumnSpacing" Value="0" />
+            <Setter Target="LayoutRoot.RowSpacing" Value="12" />
+          </VisualState.Setters>
+        </VisualState>
+
+        <!-- Last matching trigger wins, so this takes over once there is room for it. -->
+        <VisualState x:Name="WideLayout">
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="720" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="PanelColumn.Width" Value="260" />
+            <Setter Target="ViewportRow.Height" Value="*" />
+            <Setter Target="PanelRow.Height" Value="0" />
+            <Setter Target="ControlsPanel.(Grid.Row)" Value="0" />
+            <Setter Target="ControlsPanel.(Grid.Column)" Value="1" />
+            <Setter Target="LayoutRoot.ColumnSpacing" Value="12" />
+            <Setter Target="LayoutRoot.RowSpacing" Value="0" />
+          </VisualState.Setters>
+        </VisualState>
+
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
   </Grid>
 
 </UserControl>
